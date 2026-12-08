@@ -53,6 +53,7 @@ public class SistemaFragment extends Fragment implements TabRefreshable {
 
     private final Map<String, CheckBox> flagBoxes = new LinkedHashMap<>();
     private EditText editRetryMin;
+    private EditText editEveningGuardMin;
     private TextView textLog;
     private AdbBridge adb;
 
@@ -71,6 +72,7 @@ public class SistemaFragment extends Fragment implements TabRefreshable {
         textLog = view.findViewById(R.id.textSistemaLog);
         buildFlags(view.findViewById(R.id.flagsContainer));
         editRetryMin = view.findViewById(R.id.editTrackRetryMin);
+        editEveningGuardMin = view.findViewById(R.id.editSunEveningGuardMin);
 
         view.<Button>findViewById(R.id.btnApplySystem)
                 .setOnClickListener(v -> applySystem());
@@ -134,6 +136,11 @@ public class SistemaFragment extends Fragment implements TabRefreshable {
                 payload.put("trackRetryMin", Math.max(2, Math.min(120, minutes)));
             } catch (NumberFormatException ignored) {
             }
+            try {
+                int guard = Integer.parseInt(editEveningGuardMin.getText().toString().trim());
+                payload.put("sunEveningGuardMin", Math.max(0, Math.min(720, guard)));
+            } catch (NumberFormatException ignored) {
+            }
             String line = "set|system|" + payload.toString();
             adb.sendLine(line, (ok, msg) -> postUi(() -> {
                 textLog.setText(msg);
@@ -176,6 +183,9 @@ public class SistemaFragment extends Fragment implements TabRefreshable {
         }
         if (system.has("trackRetryMin") && editRetryMin != null) {
             editRetryMin.setText(String.valueOf(system.optInt("trackRetryMin")));
+        }
+        if (system.has("sunEveningGuardMin") && editEveningGuardMin != null) {
+            editEveningGuardMin.setText(String.valueOf(system.optInt("sunEveningGuardMin")));
         }
     }
 

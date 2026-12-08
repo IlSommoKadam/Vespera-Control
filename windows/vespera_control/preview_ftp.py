@@ -306,10 +306,10 @@ def list_objects(host: str, port: int, limit: int = 80, all_roots: bool = False)
                 cat = CATALOG.search(name)
                 target = cat.group(1).replace(" ", "") if cat else name
             latest_path, stack_mtime = _latest_output(ftp, folder)
-            # Fuori da USER si mostrano solo cartelle con almeno un *-output.jpg.
-            if group and not latest_path:
+            # Senza *-output.jpg niente anteprima (anche in USER: stub vuoti post-sync).
+            if not latest_path:
                 continue
-            signature = f"{latest_path}@{stack_mtime:.0f}" if latest_path else f"dir@{mtime or 0}"
+            signature = f"{latest_path}@{stack_mtime:.0f}"
             if stack_mtime:
                 when = _format_when(stack_mtime)
                 sort_key = stack_mtime

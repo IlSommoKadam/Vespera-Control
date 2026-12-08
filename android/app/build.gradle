@@ -16,8 +16,8 @@ android {
         applicationId "com.vaonis.vesperacontrol"
         minSdk 29
         targetSdk 35
-        versionCode 87
-        versionName "0.2.84"
+        versionCode 88
+        versionName "0.2.85"
     }
 
     signingConfigs {

@@ -182,6 +182,8 @@
     <string name="plans_syncing">Allineo i piani…</string>
     <string name="label_track_retry_min">Ritenta tracking ogni (min)</string>
     <string name="label_track_retry_help">Se il firmware ferma l\'osservazione per nuvole, astrometria, fuoco o tracking. Non per sole alto, batteria, memoria piena o stop a mano.</string>
+    <string name="label_sun_evening_guard_min">No spegnimento sole da (min prima del tramonto)</string>
+    <string name="label_sun_evening_guard_help">Da questi minuti prima del tramonto fino all\'alba non spegne per sole (anche catene mattutine o GENERAL.SUN_TOO_HIGH). 0 = disattivo. Default 60.</string>
     <string name="flag_sun_check">Controllo sole</string>
     <string name="flag_sun_sync">Sync a sole alto</string>
     <string name="flag_sun_telescope">Spegni telescopio (sole)</string>

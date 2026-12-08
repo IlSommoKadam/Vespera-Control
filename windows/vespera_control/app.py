@@ -1165,6 +1165,15 @@ class App(tk.Tk):
         ttk.Label(retry, text="min, se il firmware ferma l'osservazione per nuvole, astrometria, fuoco o "
                               "tracking (non per sole alto, batteria, memoria piena o stop a mano)",
                   style="Card.TLabel", wraplength=640).pack(side="left")
+        evening = ttk.Frame(card, style="Card.TFrame")
+        evening.pack(anchor="w", pady=(8, 0))
+        ttk.Label(evening, text="No spegnimento sole da", style="Card.TLabel").pack(side="left")
+        self.sys_evening_guard_min = tk.IntVar(value=60)
+        ttk.Spinbox(evening, from_=0, to=720, width=5,
+                    textvariable=self.sys_evening_guard_min).pack(side="left", padx=6)
+        ttk.Label(evening, text="min prima del tramonto fino all'alba (0 = disattivo). Evita spegnimenti "
+                              "serali da catene mattutine o GENERAL.SUN_TOO_HIGH.",
+                  style="Card.TLabel", wraplength=640).pack(side="left")
         ttk.Button(card, text="Applica su Pi", style="Primary.TButton", command=self.apply_system).pack(
             anchor="w", pady=(12, 0)
         )
@@ -2846,6 +2855,10 @@ class App(tk.Tk):
             payload["trackRetryMin"] = max(2, min(120, int(self.sys_retry_min.get())))
         except (tk.TclError, ValueError):
             pass
+        try:
+            payload["sunEveningGuardMin"] = max(0, min(720, int(self.sys_evening_guard_min.get())))
+        except (tk.TclError, ValueError):
+            pass
         line = "set|system|" + json.dumps(payload, separators=(",", ":"))
         self.cmd(line, wait=20)
 
@@ -2938,6 +2951,8 @@ class App(tk.Tk):
                 var.set(bool(syss[key]))
         if "trackRetryMin" in syss:
             self.sys_retry_min.set(int(syss["trackRetryMin"]))
+        if "sunEveningGuardMin" in syss:
+            self.sys_evening_guard_min.set(int(syss["sunEveningGuardMin"]))
         keys = [k for k, _ in TELEGRAM_FLAGS]
         enabled = bool(tg.get("enabled")) if "enabled" in tg else any(bool(tg.get(k)) for k in keys)
         self._tg_binding = True

@@ -224,7 +224,9 @@ public final class FtpPreview {
                 String[] parts = observationParts(name);
                 String folder = c.folder;
                 LatestOutput latest = findLatestOutput(ftp, folder, 0);
-                if (!c.group.isEmpty() && latest == null) continue;
+                // Senza *-output.jpg non c'è anteprima: su Vespera restano stub
+                // di cartella dopo la sync (0 MB interni) — non elencarli.
+                if (latest == null) continue;
                 long folderTime = c.time;
                 String when;
                 long sortTime;
